@@ -1,0 +1,102 @@
+/* Classi nuove della piattaforma AI Strategy. Colori e misure riusano i token di base.css (Antonio). */
+
+.nav { display: flex; gap: 4px; }
+.nav a { color: var(--yt-gray-300); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px; }
+.nav a:hover { color: var(--yt-white); }
+.nav a.active { background: var(--yt-yellow); color: var(--yt-dark); }
+
+.hint { font-size: 13px; color: var(--yt-gray-500); margin: 4px 0 10px; }
+
+/* Pannello «Come funziona» con <details> */
+details.panel > summary { list-style: none; }
+details.panel > summary::-webkit-details-marker { display: none; }
+details.panel > summary::after { content: '▼'; font-size: 12px; transition: transform 0.2s; }
+details.panel[open] > summary::after { transform: rotate(180deg); }
+
+/* Chi compila */
+.segmented { display: inline-flex; background: var(--yt-gray-100); border-radius: 8px; padding: 3px; margin-bottom: 10px; }
+.segmented label { padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--yt-gray-600); }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label:has(input:checked) { background: var(--yt-white); color: var(--yt-dark); box-shadow: var(--shadow); }
+.segmented label:has(input:focus-visible) { outline: 2px solid var(--yt-yellow); }
+.name-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+
+/* Elenco processi */
+.proc-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.proc-item { display: grid; grid-template-columns: 1fr auto 30px; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--yt-gray-200); border-radius: 8px; cursor: pointer; }
+.proc-item:hover { border-color: var(--yt-gray-300); }
+.proc-item.active { border-color: var(--yt-yellow); background: var(--yt-yellow-light); }
+.proc-name { font-weight: 600; font-size: 14px; }
+.proc-status { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--yt-gray-100); color: var(--yt-gray-600); white-space: nowrap; }
+.chip.ok { background: #ECFDF5; color: #065F46; }
+
+/* Linguette dei tre passi */
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.tab { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--yt-gray-200); background: var(--yt-white); font: inherit; font-weight: 600; font-size: 14px; color: var(--yt-gray-600); cursor: pointer; }
+.tab.active { background: var(--yt-dark); color: var(--yt-white); border-color: var(--yt-dark); }
+.tab:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Scheda di mappatura */
+.sheet-intro { font-size: 14px; color: var(--yt-gray-700); margin: 0 0 14px; }
+.sheet .form-group { margin-bottom: 12px; }
+.steps-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
+.steps-head label { font-size: 12px; font-weight: 600; color: var(--yt-gray-500); text-transform: uppercase; letter-spacing: 0.5px; }
+.steps-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 14px; }
+.steps-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--yt-gray-500); padding: 6px; border-bottom: 1px solid var(--yt-gray-200); }
+.steps-table td { padding: 4px; vertical-align: top; }
+.steps-table.readonly td { padding: 8px 6px; border-bottom: 1px solid var(--yt-gray-100); }
+.steps-table input, .steps-table textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--yt-gray-200); border-radius: 6px; font: inherit; font-size: 14px; resize: vertical; }
+.steps-table input:focus, .steps-table textarea:focus { outline: none; border-color: var(--yt-yellow); box-shadow: 0 0 0 3px rgba(255,184,0,0.15); }
+.steps-table th:nth-child(2), .steps-table td:nth-child(2) { width: 20%; }
+.steps-table th:nth-child(4), .steps-table td:nth-child(4) { width: 26%; }
+.step-n { width: 32px; text-align: center; font-weight: 700; color: var(--yt-gray-500); padding-top: 12px !important; }
+.step-actions { display: flex; gap: 2px; width: 96px; }
+.icon-btn:disabled { opacity: 0.3; cursor: default; }
+
+.has-error input, .has-error textarea, tr.has-error input, tr.has-error textarea { border-color: #DC2626 !important; background: #FEF2F2; }
+.steps-table.has-error { outline: 2px solid #FCA5A5; outline-offset: 4px; border-radius: 4px; }
+.issue-list { margin: 0; padding-left: 18px; }
+
+/* Riepilogo della scheda sopra la valutazione */
+.map-summary-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.map-summary-name { font-size: 18px; font-weight: 700; }
+.map-summary-desc { font-size: 14px; color: var(--yt-gray-700); margin: 10px 0; }
+.map-summary-steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+
+/* Facilitatore */
+.dropzone { display: block; border: 2px dashed var(--yt-gray-300); border-radius: var(--radius); padding: 28px; text-align: center; cursor: pointer; color: var(--yt-gray-600); margin: 10px 0 14px; }
+.dropzone:hover, .dropzone.over { border-color: var(--yt-yellow); background: var(--yt-yellow-light); }
+.legacy-box summary { cursor: pointer; font-size: 13px; color: var(--yt-gray-600); margin-bottom: 8px; }
+.kpi-unit { font-size: 11px; font-weight: 500; color: var(--yt-gray-500); }
+.detail h3 { font-size: 14px; margin: 18px 0 6px; }
+.file-btn { cursor: pointer; display: inline-block; }
+.activity-table tbody tr { cursor: pointer; }
+.matrix .dot[data-row] { cursor: pointer; }
+
+@media (max-width: 720px) {
+  .header { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .container { padding: 16px 16px 60px; }
+  .form-row, .form-row.two { grid-template-columns: 1fr; }
+  .proc-item { grid-template-columns: 1fr 30px; }
+  .proc-status { grid-column: 1 / -1; justify-content: flex-start; order: 3; }
+  .steps-table thead { display: none; }
+  .steps-table tr { display: grid; grid-template-columns: 32px 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--yt-gray-100); }
+  .steps-table td { width: auto !important; }
+  .steps-table td:not(.step-n) { grid-column: 2; }
+  .step-actions { width: auto; }
+}
+.dot-label.left { transform: translate(calc(-100% - 10px), -50%); }
+.field-warn { margin: 8px 0 0; }
+
+/* Tabella: le etichette italiane sono più lunghe di quelle inglesi originali, quindi possono andare a capo */
+.activity-table td:first-child { min-width: 170px; }
+.activity-table th, .activity-table td { padding-left: 10px; padding-right: 10px; }
+.activity-table td:last-child { min-width: 150px; }
+.activity-table .rec-badge { white-space: normal; line-height: 1.35; }
+.activity-table .timing-badge { margin: 4px 0 0; }
+
+/* Fondo della scheda: messaggi e pulsante per passare alla valutazione */
+.sheet-footer { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--yt-gray-100); }
+.sheet-footer .note:last-child { margin-bottom: 0; }
+.step-nav { margin-top: 0; align-items: center; }
