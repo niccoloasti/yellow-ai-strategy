@@ -9,7 +9,8 @@ import { bindTooltip, byId, download, esc, fmt, formatDate, NO_FILL, readFileTex
 import { DEFAULT_SORT, matrixHtml, nextSort, resultHtml, statsHtml, tableHtml, type ReportRow, type SortCol, type SortState } from './report';
 
 const LS_FAC = 'yt-ai-strategy:facilitator';
-const processi = (n: number): string => `${n} ${n === 1 ? 'processo' : 'processi'}`;
+/** «1 processo caricato», «3 processi caricati»: nome e participio concordano col numero. */
+const processi = (n: number, participio: string): string => (n === 1 ? `1 processo ${participio}o` : `${n} processi ${participio}i`);
 
 let entries: MergedEntry[] = [];
 let sort: SortState = DEFAULT_SORT;
@@ -109,7 +110,7 @@ async function loadFiles(files: FileList | File[]): Promise<void> {
     }
   }
   save(); render();
-  showToast(`${processi(added)} caricati${problems.length ? `. Non letti: ${problems.join(' ')}` : '.'}`);
+  showToast(`${processi(added, 'caricat')}${problems.length ? `. Non letti: ${problems.join(' ')}` : '.'}`);
 }
 
 function onClick(ev: MouseEvent): void {
@@ -127,7 +128,7 @@ function onClick(ev: MouseEvent): void {
       const { entries: got, bad } = parseLegacyLines(box.value);
       entries = mergeEntries(entries, got); save(); render();
       box.value = '';
-      showToast(`${processi(got.length)} aggiunti${bad ? `, ${bad} righe non leggibili` : ''}.`);
+      showToast(`${processi(got.length, 'aggiunt')}${bad ? `, ${bad} ${bad === 1 ? 'riga non leggibile' : 'righe non leggibili'}` : ''}.`);
       break;
     }
     case 'close-detail': openId = null; render(); break;
