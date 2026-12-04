@@ -24,8 +24,17 @@ npm run build      # typecheck + build in dist/
 
 `vite.config.ts` usa `base: './'`, quindi `dist/` funziona in qualsiasi sottocartella.
 
-- **GitHub Pages**: Settings → Pages → Source «GitHub Actions», con un workflow che esegue `npm ci && npm run build` e pubblica `dist/`.
-- **Vercel**: importa il repo; framework Vite, build `npm run build`, output `dist`.
+La pagina è online su **https://niccoloasti.github.io/yellow-ai-strategy/**, pubblicata dal ramo `gh-pages`.
+
+Per pubblicare una nuova versione: fai commit e push di `main`, poi lancia
+
+```bash
+npm run deploy
+```
+
+Lo script (`scripts/deploy-pages.sh`) esegue i test, costruisce `dist/` e lo carica sul ramo `gh-pages` (con `.nojekyll`). GitHub aggiorna la pagina in un paio di minuti.
+
+In alternativa funziona anche su Vercel (framework Vite, build `npm run build`, output `dist`) o su qualunque hosting statico.
 
 ## Struttura
 
