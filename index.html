@@ -5,19 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Strategy — Yellow Tech</title>
   <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Manrope:wght@600&display=swap">
 </head>
 <body>
-  <header class="header">
-    <div>
-      <div class="header-brand">Yellow Tech</div>
-      <div class="header-sub">AI Leadership · mappatura e valutazione dei processi</div>
+  <header class="topbar">
+    <div class="topbar-in">
+      <img class="logo-dark" src="/src/assets/logo-on-dark.svg" alt="Yellow Tech" width="110" height="22">
+      <div class="topbar-ctx">
+        <span class="kicker">AI Leadership</span>
+        <span class="ttl">AI Strategy<span>mappatura e valutazione dei processi</span></span>
+      </div>
+      <nav class="nav" aria-label="Sezioni">
+        <a href="#/" data-route="compila">Compila</a>
+        <a href="#/facilitatore" data-route="facilitatore">Facilitatore</a>
+      </nav>
     </div>
-    <nav class="nav" aria-label="Sezioni">
-      <a href="#/" data-route="compila">Compila</a>
-      <a href="#/facilitatore" data-route="facilitatore">Facilitatore</a>
-    </nav>
   </header>
   <main class="container" id="app"></main>
+  <footer class="foot">
+    <div class="foot-in">
+      <img class="logo-light" src="/src/assets/logo-on-light.svg" alt="Yellow Tech" width="80" height="16">
+      <span>AI Leadership · esercizio di mappatura</span>
+      <a href="https://yellowtech.it" target="_blank" rel="noopener">yellowtech.it</a>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="tooltip" id="tooltip"></div>
   <script type="module" src="/src/main.ts"></script>

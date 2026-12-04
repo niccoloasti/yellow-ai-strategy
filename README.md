@@ -48,7 +48,8 @@ src/domain/   logica pura, senza DOM (portabile nella piattaforma interna)
   io.ts         file da mandare per mail, import del vecchio sito, unione senza duplicati
   csv.ts        export CSV (con protezione dalle formule)
 src/ui/       viste in TypeScript senza framework
-src/styles/   base.css = CSS di Antonio invariato; app.css = classi nuove
+src/styles/   base.css = grafica Yellow Tech (brand book, come gli handout) con i nomi di classe del sito di Antonio; app.css = classi nuove
+src/assets/   loghi Yellow Tech in SVG (fondo scuro e fondo chiaro)
 tests/        test di dominio; fixtures/anto-scoring.js = codice originale per la parità
 ```
 

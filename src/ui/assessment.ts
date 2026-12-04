@@ -8,7 +8,7 @@ import { esc, fmt, NO_FILL } from './dom';
 function exampleText(id: FactorId, p: Process): string {
   const v = p.factors[id];
   const lvl = v ? FACTORS.find((f) => f.id === id)?.levels.find((l) => l.v === v) : undefined;
-  return lvl ? `${lvl.label} — ${lvl.ex}` : '';
+  return lvl ? `${lvl.label}. Esempio: ${lvl.ex}` : '';
 }
 
 export function calcOutText(c: Calc): string {

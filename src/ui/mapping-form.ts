@@ -11,7 +11,7 @@ export function mappingFormHtml(p: Process, check: MappingCheck, showErrors: boo
   const e = (field: string): string => (showErrors ? err(check, field) : '');
   const rows = m.steps.map((s, i) => `
     <tr class="${e(`step-${i + 1}`)}">
-      <td class="step-n">${i + 1}</td>
+      <td class="step-n"><span class="step-n-dot">${i + 1}</span></td>
       <td><input type="text" ${NO_FILL} data-bind="step" data-i="${i}" data-k="who" value="${esc(s.who)}" placeholder="Ruolo o ufficio" aria-label="Passo ${i + 1}: chi"></td>
       <td><textarea rows="2" ${NO_FILL} data-bind="step" data-i="${i}" data-k="activity" placeholder="Cosa fa, in concreto" aria-label="Passo ${i + 1}: descrizione attività">${esc(s.activity)}</textarea></td>
       <td><input type="text" ${NO_FILL} data-bind="step" data-i="${i}" data-k="tools" value="${esc(s.tools)}" placeholder="Excel, email, gestionale… o «nessuno»" aria-label="Passo ${i + 1}: strumenti"></td>

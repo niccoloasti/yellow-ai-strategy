@@ -41,11 +41,11 @@ export function scoresHtml(r: ScoreResult): string {
 
 export function recommendationHtml(r: ScoreResult): string {
   const o = OUTCOMES[r.outcome];
-  let h = `<div class="recommendation-box g-${o.group}"><div class="rec-title" style="color:${GROUP_COLOR[o.group]}">${o.title}</div>`;
+  let h = `<div class="recommendation-box g-${o.group}"><div class="rec-title">${o.title}</div>`;
   if (r.timing) h += `<div class="rec-timing">${TIMING_LABEL[r.timing]}</div>`;
   h += `<div class="rec-desc">${o.desc}</div>`;
   if (r.outcome === 'progressive') {
-    h += `<div class="rec-phases"><div class="rec-phase"><span class="rec-phase-badge" style="background:#EFF6FF;color:#2563EB">Fase 1 · subito</span><span>Forma le persone sugli strumenti AI per questa attività e lascia che il processo si standardizzi con l’uso.</span></div><div class="rec-phase"><span class="rec-phase-badge" style="background:#ECFDF5;color:#059669">Fase 2 · dopo</span><span>Quando le eccezioni sono rare e le regole esplicite, costruisci l’agente.</span></div></div>`;
+    h += `<div class="rec-phases"><div class="rec-phase"><span class="rec-phase-badge">Fase 1 · subito</span><span>Forma le persone sugli strumenti AI per questa attività e lascia che il processo si standardizzi con l’uso.</span></div><div class="rec-phase"><span class="rec-phase-badge fase-2">Fase 2 · dopo</span><span>Quando le eccezioni sono rare e le regole esplicite, costruisci l’agente.</span></div></div>`;
   }
   if (r.why.length) h += `<ul class="rec-why">${r.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
   return h + '</div>';

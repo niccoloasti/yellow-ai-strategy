@@ -1,102 +1,128 @@
-/* Classi nuove della piattaforma AI Strategy. Colori e misure riusano i token di base.css (Antonio). */
-
-.nav { display: flex; gap: 4px; }
-.nav a { color: var(--yt-gray-300); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px; }
-.nav a:hover { color: var(--yt-white); }
-.nav a.active { background: var(--yt-yellow); color: var(--yt-dark); }
-
-.hint { font-size: 13px; color: var(--yt-gray-500); margin: 4px 0 10px; }
+/* Classi nuove della piattaforma AI Strategy. Colori e misure dai token di base.css (brand book). */
 
 /* Pannello «Come funziona» con <details> */
 details.panel > summary { list-style: none; }
 details.panel > summary::-webkit-details-marker { display: none; }
-details.panel > summary::after { content: '▼'; font-size: 12px; transition: transform 0.2s; }
+details.panel > summary::after { content: '▼'; font-size: 12px; color: var(--indaco); transition: transform 0.2s; }
 details.panel[open] > summary::after { transform: rotate(180deg); }
 
-/* Chi compila */
-.segmented { display: inline-flex; background: var(--yt-gray-100); border-radius: 8px; padding: 3px; margin-bottom: 10px; }
-.segmented label { padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--yt-gray-600); }
+/* Chi compila: interruttore a pillola */
+.segmented { display: inline-flex; background: var(--grigio-riquadro); border-radius: var(--r-pill); padding: 4px; margin-bottom: 16px; }
+.segmented label { padding: 6px 16px; border-radius: var(--r-pill); cursor: pointer; font-family: var(--f-display); font-size: 14px; font-weight: 600; color: var(--grigio-testo); }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }
-.segmented label:has(input:checked) { background: var(--yt-white); color: var(--yt-dark); box-shadow: var(--shadow); }
-.segmented label:has(input:focus-visible) { outline: 2px solid var(--yt-yellow); }
-.name-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.segmented label:has(input:checked) { background: var(--indaco); color: var(--bianco); }
+.segmented label:has(input:focus-visible) { outline: 2px solid var(--indaco); outline-offset: 2px; }
+.name-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
 
 /* Elenco processi */
-.proc-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
-.proc-item { display: grid; grid-template-columns: 1fr auto 30px; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--yt-gray-200); border-radius: 8px; cursor: pointer; }
-.proc-item:hover { border-color: var(--yt-gray-300); }
-.proc-item.active { border-color: var(--yt-yellow); background: var(--yt-yellow-light); }
-.proc-name { font-weight: 600; font-size: 14px; }
+.proc-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.proc-item { display: grid; grid-template-columns: 1fr auto 32px; gap: 12px; align-items: center; padding: 12px 14px; border: 1.5px solid transparent; border-radius: var(--radius); background: var(--sfondo); cursor: pointer; }
+.proc-item:hover { background: var(--blu-6); }
+.proc-item.active { border-color: var(--indaco); background: var(--bianco); }
+.proc-name { font-family: var(--f-display); font-weight: 600; font-size: 15px; }
 .proc-status { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.chip { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--yt-gray-100); color: var(--yt-gray-600); white-space: nowrap; }
-.chip.ok { background: #ECFDF5; color: #065F46; }
+.chip { font-family: var(--f-display); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: var(--r-pill); background: var(--grigio-riquadro); color: var(--grigio-testo); white-space: nowrap; }
+.chip.ok { background: var(--blu-6); color: var(--indaco); }
 
-/* Linguette dei tre passi */
-.tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-.tab { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--yt-gray-200); background: var(--yt-white); font: inherit; font-weight: 600; font-size: 14px; color: var(--yt-gray-600); cursor: pointer; }
-.tab.active { background: var(--yt-dark); color: var(--yt-white); border-color: var(--yt-dark); }
+/* Linguette dei tre passi: pillole, quella selezionata in indaco */
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab { height: 40px; padding: 0 18px; border-radius: var(--r-pill); border: 0; background: var(--grigio-riquadro); font-family: var(--f-display); font-weight: 600; font-size: 14px; color: var(--blu-notte); cursor: pointer; }
+.tab:hover:not(:disabled):not(.active) { background: var(--blu-5); }
+.tab.active { background: var(--indaco); color: var(--bianco); }
 .tab:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Scheda di mappatura */
-.sheet-intro { font-size: 14px; color: var(--yt-gray-700); margin: 0 0 14px; }
-.sheet .form-group { margin-bottom: 12px; }
-.steps-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
-.steps-head label { font-size: 12px; font-weight: 600; color: var(--yt-gray-500); text-transform: uppercase; letter-spacing: 0.5px; }
-.steps-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 14px; }
-.steps-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--yt-gray-500); padding: 6px; border-bottom: 1px solid var(--yt-gray-200); }
+.sheet-intro { font-size: 15.5px; color: var(--grigio-testo); margin: 0 0 20px; }
+.sheet .form-group { margin-bottom: 16px; }
+.steps-head { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 20px 0 8px; }
+.steps-head label { font-family: var(--f-display); font-size: 14px; font-weight: 600; color: var(--blu-notte); }
+.steps-head .hint { margin: 0; }
+.steps-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 15px; }
+.steps-table th { text-align: left; font-family: var(--f-display); font-weight: 600; font-size: 13px; color: var(--grigio-etichetta); padding: 6px; }
 .steps-table td { padding: 4px; vertical-align: top; }
-.steps-table.readonly td { padding: 8px 6px; border-bottom: 1px solid var(--yt-gray-100); }
-.steps-table input, .steps-table textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--yt-gray-200); border-radius: 6px; font: inherit; font-size: 14px; resize: vertical; }
-.steps-table input:focus, .steps-table textarea:focus { outline: none; border-color: var(--yt-yellow); box-shadow: 0 0 0 3px rgba(255,184,0,0.15); }
+.steps-table.readonly td { padding: 10px 6px; border-bottom: 1px solid var(--grigio-riquadro); }
+.steps-table input, .steps-table textarea { width: 100%; padding: 9px 11px; border: 1.5px solid transparent; border-radius: var(--r-campo); background: var(--sfondo); font: inherit; font-size: 15px; color: var(--blu-notte); resize: vertical; }
+.steps-table input:hover, .steps-table textarea:hover { border-color: var(--grigio-riquadro); }
+.steps-table input:focus, .steps-table textarea:focus { outline: none; border-color: var(--indaco); background: var(--bianco); }
 .steps-table th:nth-child(2), .steps-table td:nth-child(2) { width: 20%; }
 .steps-table th:nth-child(4), .steps-table td:nth-child(4) { width: 26%; }
-.step-n { width: 32px; text-align: center; font-weight: 700; color: var(--yt-gray-500); padding-top: 12px !important; }
-.step-actions { display: flex; gap: 2px; width: 96px; }
+/* Numero del passo: pallino indaco con il numero bianco */
+.step-n { width: 40px; }
+td.step-n { padding-top: 8px; }
+.step-n-dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--indaco); color: var(--bianco); font-family: var(--f-display); font-weight: 600; font-size: 13px; }
+.step-actions { display: flex; gap: 2px; width: 104px; }
 .icon-btn:disabled { opacity: 0.3; cursor: default; }
 
-.has-error input, .has-error textarea, tr.has-error input, tr.has-error textarea { border-color: #DC2626 !important; background: #FEF2F2; }
-.steps-table.has-error { outline: 2px solid #FCA5A5; outline-offset: 4px; border-radius: 4px; }
+.has-error input, .has-error textarea, tr.has-error input, tr.has-error textarea { border-color: var(--errore) !important; background: var(--errore-chiaro); }
+.steps-table.has-error { outline: 2px solid var(--errore); outline-offset: 4px; border-radius: 4px; }
 .issue-list { margin: 0; padding-left: 18px; }
 
 /* Riepilogo della scheda sopra la valutazione */
 .map-summary-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.map-summary-name { font-size: 18px; font-weight: 700; }
-.map-summary-desc { font-size: 14px; color: var(--yt-gray-700); margin: 10px 0; }
-.map-summary-steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.map-summary-name { font-family: var(--f-display); font-size: 20px; font-weight: 600; line-height: 1.2; }
+.map-summary-desc { font-size: 15.5px; color: var(--grigio-testo); margin: 12px 0; }
+.map-summary-steps { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.map-summary-steps li::marker { color: var(--indaco); font-family: var(--f-display); font-weight: 600; }
 
 /* Facilitatore */
-.dropzone { display: block; border: 2px dashed var(--yt-gray-300); border-radius: var(--radius); padding: 28px; text-align: center; cursor: pointer; color: var(--yt-gray-600); margin: 10px 0 14px; }
-.dropzone:hover, .dropzone.over { border-color: var(--yt-yellow); background: var(--yt-yellow-light); }
-.legacy-box summary { cursor: pointer; font-size: 13px; color: var(--yt-gray-600); margin-bottom: 8px; }
-.kpi-unit { font-size: 11px; font-weight: 500; color: var(--yt-gray-500); }
-.detail h3 { font-size: 14px; margin: 18px 0 6px; }
-.file-btn { cursor: pointer; display: inline-block; }
-.activity-table tbody tr { cursor: pointer; }
+.dropzone { display: block; border: 1.5px dashed var(--blu-4); border-radius: var(--radius); padding: 32px; text-align: center; cursor: pointer; color: var(--grigio-testo); background: var(--blu-6); margin: 12px 0 16px; }
+.dropzone strong { color: var(--indaco); }
+.dropzone:hover, .dropzone.over { border-color: var(--indaco); background: var(--bianco); }
+.legacy-box summary { cursor: pointer; font-size: 14px; color: var(--grigio-testo); margin-bottom: 8px; }
+.legacy-box summary:hover { color: var(--indaco); }
+.kpi-unit { font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--grigio-testo); }
+.detail h3 { font-size: 16px; margin: 20px 0 8px; }
+.file-btn { cursor: pointer; }
 .matrix .dot[data-row] { cursor: pointer; }
 
+/* Tabella: le etichette italiane sono più lunghe di quelle inglesi originali, quindi possono andare a capo */
+.activity-table td:first-child { min-width: 170px; }
+.activity-table td:last-child { min-width: 150px; }
+.activity-table .rec-badge { white-space: normal; line-height: 1.35; border-radius: var(--radius); }
+.activity-table .timing-badge { margin: 4px 0 0; }
+
+/* Fondo della scheda: messaggi e pulsante per passare alla valutazione */
+.sheet-footer { margin-top: 24px; }
+.sheet-footer .note:last-child { margin-bottom: 0; }
+.step-nav { margin-top: 0; align-items: center; }
+.dot-label.left { transform: translate(calc(-100% - 12px), -50%); }
+.field-warn { margin: 8px 0 0; }
+
 @media (max-width: 720px) {
-  .header { flex-direction: column; align-items: flex-start; padding: 16px; }
-  .container { padding: 16px 16px 60px; }
-  .form-row, .form-row.two { grid-template-columns: 1fr; }
-  .proc-item { grid-template-columns: 1fr 30px; }
+  .proc-item { grid-template-columns: 1fr 32px; }
   .proc-status { grid-column: 1 / -1; justify-content: flex-start; order: 3; }
   .steps-table thead { display: none; }
-  .steps-table tr { display: grid; grid-template-columns: 32px 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--yt-gray-100); }
+  .steps-table tr { display: grid; grid-template-columns: 40px 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--grigio-riquadro); }
   .steps-table td { width: auto !important; }
   .steps-table td:not(.step-n) { grid-column: 2; }
   .step-actions { width: auto; }
 }
-.dot-label.left { transform: translate(calc(-100% - 10px), -50%); }
-.field-warn { margin: 8px 0 0; }
 
-/* Tabella: le etichette italiane sono più lunghe di quelle inglesi originali, quindi possono andare a capo */
-.activity-table td:first-child { min-width: 170px; }
-.activity-table th, .activity-table td { padding-left: 10px; padding-right: 10px; }
-.activity-table td:last-child { min-width: 150px; }
-.activity-table .rec-badge { white-space: normal; line-height: 1.35; }
-.activity-table .timing-badge { margin: 4px 0 0; }
+/* Voci della legenda: il nome su una riga, la descrizione sotto */
+.legend-desc { display: block; color: var(--grigio-testo); }
 
-/* Fondo della scheda: messaggi e pulsante per passare alla valutazione */
-.sheet-footer { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--yt-gray-100); }
-.sheet-footer .note:last-child { margin-bottom: 0; }
-.step-nav { margin-top: 0; align-items: center; }
+/* Nel facilitatore matrice e strumenti stanno già dentro il margine della card */
+.card-body .matrix-wrap, .card-body .dashboard-tools { padding-left: 0; padding-right: 0; }
+.card-body .dashboard-header { padding-left: 0; padding-right: 0; }
+.activity-table th, .activity-table td { padding-left: 8px; padding-right: 8px; }
+
+/* Stato vuoto: frase e pulsante nello stesso riquadro, allineati al centro */
+.empty-state { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 16px 16px 16px 20px; border-radius: var(--radius); background: var(--sfondo); }
+.empty-state p { color: var(--grigio-testo); font-size: 15.5px; }
+/* Le indicazioni sotto un titolo o un campo lasciano aria prima di quello che segue */
+.card-body > .hint { margin: 0 0 16px; }
+
+/* Tabella dentro una card: stesso margine del titolo, prima e ultima colonna a filo */
+.card > .table-wrap { padding: 0 24px; }
+.activity-table th:first-child, .activity-table td:first-child { padding-left: 0; }
+.activity-table th:last-child, .activity-table td:last-child { padding-right: 0; }
+.activity-table tr:hover td { background: none; }
+.activity-table tbody tr:hover .td-name { color: var(--indaco); }
+.dashboard-header { align-items: center; }
+@media (max-width: 720px) { .card > .table-wrap { padding: 0 16px; } }
+
+/* Esito non ancora calcolato: pillola grigia come le altre */
+.rec-badge.pending { background: var(--grigio-riquadro); color: var(--grigio-testo); }
+/* Asse verticale dentro il margine della card, non fuori */
+.matrix-outer { padding-left: 24px; }
+.axis-y { left: 0; }

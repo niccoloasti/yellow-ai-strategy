@@ -23,21 +23,21 @@ export function howItWorksHtml(): string {
 
     <h3>Gli esiti possibili</h3>
     <div class="rec-legend">
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-leave)"></div><div><strong>Lascia com’è</strong> — il valore in gioco oggi non giustifica un intervento.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-simplify)"></div><div><strong>Prima semplifica</strong> — l’attività vale molto ma il processo è troppo caotico. Standardizzalo, poi rivaluta.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-script)"></div><div><strong>Automazione classica</strong> — identica ogni volta, senza giudizio, sistemi con API: uno script costa meno ed è più affidabile dell’AI.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-augment)"></div><div><strong>Potenzia con strumenti AI</strong> — le stesse persone, con strumenti AI e formazione, la fanno meglio e più in fretta.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-progressive)"></div><div><strong>Percorso progressivo</strong> — potenzia subito; costruisci l’agente quando il processo è standardizzato.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-agent)"></div><div><strong>Agente con human in the loop</strong> — un agente fa il lavoro, una persona rivede o approva prima che qualcosa esca.</div></div>
-      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-agent)"></div><div><strong>Agente autonomo</strong> — standardizzato, tollerante agli errori, senza vincoli normativi: l’agente lavora dall’inizio alla fine.</div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-leave)"></div><div><strong>Lascia com’è</strong><span class="legend-desc">Il valore in gioco oggi non giustifica un intervento.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-simplify)"></div><div><strong>Prima semplifica</strong><span class="legend-desc">L’attività vale molto ma il processo è troppo caotico. Standardizzalo, poi rivaluta.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-script)"></div><div><strong>Automazione classica</strong><span class="legend-desc">Identica ogni volta, senza giudizio, sistemi con API: uno script costa meno ed è più affidabile dell’AI.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-augment)"></div><div><strong>Potenzia con strumenti AI</strong><span class="legend-desc">Le stesse persone, con strumenti AI e formazione, la fanno meglio e più in fretta.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-progressive)"></div><div><strong>Percorso progressivo</strong><span class="legend-desc">Potenzia subito; costruisci l’agente quando il processo è standardizzato.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-agent)"></div><div><strong>Agente con human in the loop</strong><span class="legend-desc">Un agente fa il lavoro, una persona rivede o approva prima che qualcosa esca.</span></div></div>
+      <div class="rec-legend-item"><div class="rec-dot" style="background:var(--o-agent)"></div><div><strong>Agente autonomo</strong><span class="legend-desc">Standardizzato, tollerante agli errori, senza vincoli normativi: l’agente lavora dall’inizio alla fine.</span></div></div>
     </div>
 
     <h3>I quattro punteggi (0–100)</h3>
     <div class="scores-legend">
-      <div class="score-legend-item" style="border-color:var(--c-value)"><strong>Valore</strong> — metà costo risparmiato (F1), metà potenziale di ricavo (F2–F4).</div>
-      <div class="score-legend-item" style="border-color:var(--c-auto)"><strong>Fattibilità dell’agente</strong> — F5–F9. Il fattore più debole abbassa il punteggio: gli agenti cedono sull’anello più debole.</div>
-      <div class="score-legend-item" style="border-color:var(--c-aug)"><strong>Potenziamento</strong> — quanto aiutano gli strumenti AI e se la qualità migliora (F10–F11), corretto dalla prontezza.</div>
-      <div class="score-legend-item" style="border-color:var(--c-ready)"><strong>Prontezza</strong> — uso attuale e atteggiamento verso l’AI (F12–F13). Una prontezza bassa riduce il potenziamento effettivo e spinge verso gli agenti.</div>
+      <div class="score-legend-item"><strong>Valore</strong><span class="legend-desc">Metà costo risparmiato (F1), metà potenziale di ricavo (F2–F4).</span></div>
+      <div class="score-legend-item"><strong>Fattibilità dell’agente</strong><span class="legend-desc">F5–F9. Il fattore più debole abbassa il punteggio: gli agenti cedono sull’anello più debole.</span></div>
+      <div class="score-legend-item"><strong>Potenziamento</strong><span class="legend-desc">Quanto aiutano gli strumenti AI e se la qualità migliora (F10–F11), corretto dalla prontezza.</span></div>
+      <div class="score-legend-item"><strong>Prontezza</strong><span class="legend-desc">Uso attuale e atteggiamento verso l’AI (F12–F13). Una prontezza bassa riduce il potenziamento effettivo e spinge verso gli agenti.</span></div>
     </div>
 
     <h3>Come si calcola la raccomandazione</h3>

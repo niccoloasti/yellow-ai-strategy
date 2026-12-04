@@ -101,8 +101,10 @@ function listHtml(): string {
       <button class="icon-btn delete" data-action="delete-process" data-id="${esc(p.id)}" aria-label="Elimina il processo">✕</button>
     </li>`).join('');
   return `<div class="card"><div class="card-header"><h2>I tuoi processi</h2><span class="subtitle">Una scheda e una valutazione per ogni processo.</span></div>
-    <div class="card-body">${items ? `<ul class="proc-list">${items}</ul>` : '<p class="hint">Nessun processo ancora. Inizia dal primo.</p>'}
-      <button class="btn btn-primary" data-action="new-process">+ Nuovo processo</button></div></div>`;
+    <div class="card-body">${items
+      ? `<ul class="proc-list">${items}</ul><button class="btn btn-primary" data-action="new-process">+ Nuovo processo</button>`
+      : '<div class="empty-state"><p>Nessun processo ancora. Inizia dal primo.</p><button class="btn btn-primary" data-action="new-process">+ Nuovo processo</button></div>'}
+    </div></div>`;
 }
 
 function tabsHtml(p: Process): string {
@@ -151,7 +153,7 @@ function exportHtml(): string {
   return `<div class="card"><div class="card-header"><h2>Manda il lavoro al facilitatore</h2></div><div class="card-body">
     <p>Scarica il file e mandalo per mail al facilitatore. Contiene schede e valutazioni di tutti i tuoi processi. Il lavoro resta anche in questo browser.</p>
     <div class="actions-row">
-      <button class="btn btn-primary" data-action="export-json">Scarica il file da mandare</button>
+      <button class="btn btn-cta" data-action="export-json">Scarica il file da mandare</button>
       <button class="btn btn-secondary btn-sm" data-action="export-csv">Scarica anche in Excel (CSV)</button>
       <label class="btn btn-secondary btn-sm file-btn">Riapri un file salvato<input type="file" accept=".json,application/json" data-action="import-own" hidden></label>
     </div></div></div>`;
@@ -262,7 +264,7 @@ async function importOwn(input: HTMLInputElement): Promise<void> {
     commit(W.restoreFromFile(ws, f.compiler, f.processes.map(padSteps)));
     if (!selected()) ui = { ...ui, selectedId: ws.processes[0]?.id ?? null, tab: 'mappa' };
     renderAll();
-    showToast(`${f.processes.length} processi riaperti dal file.`);
+    showToast(f.processes.length === 1 ? '1 processo riaperto dal file.' : `${f.processes.length} processi riaperti dal file.`);
   } catch (e) {
     showToast(e instanceof ImportError ? e.message : 'Non è stato possibile leggere il file.');
   }

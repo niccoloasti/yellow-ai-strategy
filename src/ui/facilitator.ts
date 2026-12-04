@@ -59,7 +59,7 @@ function detailHtml(e: MergedEntry): string {
     <h3>Descrizione e obiettivi</h3><p>${esc(m.description) || '<em>Non indicata</em>'}</p>
     <h3>Passi del processo</h3>
     ${steps.length ? `<div class="table-wrap"><table class="steps-table readonly"><thead><tr><th>N.</th><th>Chi</th><th>Descrizione attività</th><th>Strumenti</th></tr></thead><tbody>
-      ${steps.map((s, i) => `<tr><td class="step-n">${i + 1}</td><td>${esc(s.who)}</td><td>${esc(s.activity)}</td><td>${esc(s.tools)}</td></tr>`).join('')}</tbody></table></div>`
+      ${steps.map((s, i) => `<tr><td class="step-n"><span class="step-n-dot">${i + 1}</span></td><td>${esc(s.who)}</td><td>${esc(s.activity)}</td><td>${esc(s.tools)}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="hint">${e.source === 'legacy' ? 'Valutato sul vecchio sito: la scheda di mappatura non c’è.' : 'Nessun passo indicato.'}</p>`}
     <h3>Valutazione</h3>${resultHtml(r)}
   </div></div>`;
@@ -81,7 +81,7 @@ function resultsHtml(): string {
       <div class="kpi"><div class="k">Costo del tempo individuato</div><div class="v">${fmt(euro)} €<span class="kpi-unit">/anno</span></div></div>
     </div>
     ${statsHtml(rows)}
-    ${incomplete ? `<div class="note warn">${incomplete} processi hanno la valutazione incompleta: sono in tabella ma non nella matrice.</div>` : ''}
+    ${incomplete ? `<div class="note warn">${incomplete === 1 ? '1 processo ha la valutazione incompleta: è in tabella' : `${incomplete} processi hanno la valutazione incompleta: sono in tabella`} ma non nella matrice.</div>` : ''}
     <div class="matrix-wrap"><div class="matrix-title">Matrice valore / facilità di tutti i processi</div>
       <div class="matrix-sub">Un punto per processo, tutti i partecipanti. Colore = gruppo di esito. Clicca un punto o una riga per vedere scheda e motivi.</div>
       ${matrixHtml(rows, true)}</div>

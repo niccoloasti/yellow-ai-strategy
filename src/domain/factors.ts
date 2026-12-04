@@ -192,7 +192,8 @@ export const GROUP_COLOR: Readonly<Record<OutcomeGroup, string>> = {
   script: 'var(--o-script)', other: 'var(--o-simplify)', pending: 'var(--o-leave)',
 };
 export const GROUP_HEX: Readonly<Record<OutcomeGroup, string>> = {
-  agent: '#059669', augment: '#2563EB', progressive: '#EA580C', script: '#CC9300', other: '#6B7280', pending: '#9CA3AF',
+  // Colori del brand lontani fra loro: indaco, blu notte, azzurro, giallo, grigio
+  agent: '#2C1AE2', progressive: '#0A1628', augment: '#6C8BFF', script: '#FFEB5F', other: '#8896A6', pending: '#C2D0FA',
 };
 
 // Ancore Yellow Tech (invariate)
